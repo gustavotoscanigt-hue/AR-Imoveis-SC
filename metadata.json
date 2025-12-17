@@ -1,0 +1,8 @@
+{
+  "name": "AR Imoveis SC",
+  "description": "Aplicativo para construtoras com tour virtual, simulação de decoração via IA e assistente virtual inteligente.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
