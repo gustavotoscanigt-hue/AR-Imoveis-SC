@@ -71,10 +71,25 @@ function App() {
     window.scrollTo(0,0);
   };
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.origin);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
+  const handleShare = async () => {
+    const shareData = {
+      title: 'ImobAR - Construtora Tech',
+      text: 'Veja o projeto do nosso aplicativo imobiliário com IA!',
+      url: window.location.origin,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        console.log('Share cancelled or failed');
+      }
+    } else {
+      // Fallback para copiar link
+      navigator.clipboard.writeText(window.location.origin);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    }
   };
 
   return (
@@ -96,11 +111,11 @@ function App() {
               <div className="h-6 w-px bg-slate-200 mx-2"></div>
               
               <button 
-                onClick={handleCopyLink}
+                onClick={handleShare}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${isCopied ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
               >
                 {isCopied ? <Check size={16} /> : <Share2 size={16} />}
-                {isCopied ? 'Link Copiado!' : 'Copiar Link'}
+                {isCopied ? 'Link Copiado!' : 'Compartilhar'}
               </button>
 
               <button className="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors shadow-md shadow-blue-200">Agendar Visita</button>
@@ -109,7 +124,7 @@ function App() {
             {/* Mobile Menu Button */}
             <div className="flex items-center md:hidden gap-4">
                <button 
-                onClick={handleCopyLink}
+                onClick={handleShare}
                 className="p-2 text-slate-600"
               >
                 {isCopied ? <Check className="text-green-600" size={24} /> : <Share2 size={24} />}
